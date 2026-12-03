@@ -918,6 +918,20 @@ a.tbtn { text-decoration: none; display: inline-block; }
 .mixg b { font-family: var(--f-display); font-size: 2.8vh; color: var(--navy); }
 .mixg span { font-size: 2.6vh; letter-spacing: .1em; color: var(--red); font-weight: 700; }
 
+.xads{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.xad{background:#fffaf0;border:2px solid #c9a046;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#2a1a0c;text-align:left}
+.xad .xh{display:flex;align-items:center;gap:8px}.xad .xi{font-size:26px}.xad .xh b{font-family:Cinzel,serif;font-size:14px;color:#a3261d}.xad .xh em{font-family:Almendra,serif;font-style:normal;font-weight:700;font-size:20px;color:#0e2440}
+.xad p{margin:0;font-size:18px;line-height:1.3}.xad small{font-size:12px;color:#7a5a32;font-style:italic}
+.xr{align-self:flex-start;font:inherit;font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px;border:1.5px solid #0e2440;background:#0e2440;color:#fff;cursor:pointer}
+.xr:disabled{opacity:.35;cursor:default}
+.xans{display:none;font-size:15px;line-height:1.3;background:#f3e6c6;border-radius:6px;padding:6px 8px}
+.xc.open .xans{display:block}.xans span{display:block;margin-top:3px;font-style:italic}
+.xans i{font-style:normal;font-family:Cinzel,serif;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:0 7px;margin-left:4px}
+.xcourt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.xcl{display:grid;grid-template-columns:36px 1fr auto;gap:6px 10px;align-items:center;background:#fffaf0;border:2px solid #c9a046;border-radius:10px;padding:8px 10px;color:#2a1a0c;text-align:left}
+.xcl .xn{width:32px;height:32px;border-radius:50%;background:#a3261d;color:#fff;font-family:Cinzel,serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.xcl p{margin:0;font-size:18px;line-height:1.3}.xcl .xans{grid-column:2/4}
+.endrow{text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -975,7 +989,7 @@ const DATES = {
 const WHEN = {
   c1: { '7A': 'Mon Nov 30', '7B': 'Mon Nov 30', '7C': 'Fri Nov 27', '7D': 'Fri Nov 27', '7E': 'Fri Nov 27' },
   c2: { '7A': 'Tue Dec 1', '7B': 'Tue Dec 1', '7C': 'Tue Dec 1', '7D': 'Tue Dec 1', '7E': 'Mon Nov 30' },
-  c3: { '7A': '!lightning round in Class 2', '7B': '!lightning round in Class 2', '7C': 'Wed Dec 2', '7D': 'Wed Dec 2', '7E': 'Tue Dec 1' },
+  c3: { '7A': 'Fri Dec 4', '7B': '!lightning round in Class 2', '7C': 'Wed Dec 2', '7D': 'Wed Dec 2', '7E': 'Tue Dec 1' },
   c4: { '7A': 'Wed Dec 2', '7B': 'Thu Dec 3', '7C': 'Thu Dec 3', '7D': 'Thu Dec 3', '7E': 'Wed Dec 2' },
   c5: { '7A': 'Thu Dec 3', '7B': 'Fri Dec 4', '7C': 'Fri Dec 4', '7D': 'Fri Dec 4', '7E': 'Fri Dec 4' },
 };
@@ -1203,13 +1217,75 @@ const C1_7D_EXTRA = [
       html: () => `<div class="kicker">The Bugdex · Bug sighting #${BUGS4[1].n}</div><h2>${BUGS4[1].name}</h2>
       <div class="bugdex"><img src="${IMG.bug.jar}" alt=""><table><tr><th>Who used it?</th><td>${BUGS4[1].who}</td></tr><tr><th>What did he say?</th><td>${BUGS4[1].said}</td></tr><tr><th>Why is it a bug?</th><td>${BUGS4[1].why}</td></tr><tr><th>How to catch it</th><td>${BUGS4[1].catch}</td></tr></table></div>` },
 ];
+// ---------- 7A bonus · Christmas Bug Hunt (Fri Dec 4: the mayoral presentation was cancelled)
+const XADS = [
+  { g: 1, ic: '📱', brand: 'Glitter Phone 9', say: '9 out of 10 kids at your school asked Santa for one. Don\'t be the only one without it!', small: '', bug: 5, f: 'R', fix: 'Glitter Phone 9 has a great camera and a battery that lasts two days.' },
+  { g: 2, ic: '🎄', brand: 'Lucky Tree Spray', say: 'I sprayed my Christmas tree on Monday, and on Tuesday my team won the final. Spray yours and win!', small: '', bug: 4, f: 'S', fix: 'Lucky Tree Spray makes your tree smell like a forest for two weeks.' },
+  { g: 3, ic: '🎁', brand: 'Toyland King', say: 'Don\'t buy toys at Happy Elf Store: its owner is grumpy and wears ugly sweaters!', small: '', bug: 7, f: 'R', fix: 'Toyland King has more board games and lower prices than other stores.' },
+  { g: 4, ic: '💡', brand: 'MegaLights 3000', say: 'If you don\'t buy MegaLights, your house will be dark, your family will be sad, Christmas will be ruined… and Santa will never come again!', small: '', bug: 8, f: 'A', fix: 'MegaLights 3000 use less energy, so your electricity bill might be lower.' },
+  { g: 5, ic: '💧', brand: 'Magic Elf Water', say: 'Real water from the North Pole, blessed by Santa himself! Only $50,000 a bottle.', small: '', bug: 1, f: 'A', fix: 'Magic Elf Water is clean mineral water in a nice Christmas bottle.' },
+  { g: 6, ic: '🍪', brand: 'Grandma Rosa\'s Cookies', say: 'Look at these 3 happy children! Our cookies make everybody smile.', small: '(We tested them with 43 children. 40 did not like them.)', bug: 6, f: 'S', fix: 'Grandma Rosa\'s cookies are made with real butter and no artificial colours.' }];
+const XCOURT = [
+  ['I ate one cold tamal at this restaurant, so all the food in Bogotá is cold!', 3, 'S'],
+  ['You should buy this bike because December is my favourite month.', 2, 'R'],
+  ['Everybody\'s mum is buying the Turbo Blender. Your mum needs one too!', 5, 'R'],
+  ['Don\'t listen to Uncle Pedro\'s gift ideas — he can\'t even dance!', 7, 'R'],
+  ['I wore my red socks and Colombia won. Red socks bring luck!', 4, 'S'],
+  ['If Grandma chooses the music, everybody will fall asleep, the party will end at 8 pm and Christmas will be cancelled!', 8, 'A']];
+const bugName = n => (LENSBUGS.find(b => b[0] === n) || [])[1] || '';
+const XMAS7A = { stops: ['Lens up', 'Ad Hunt', 'Herald Show', 'Bug Court', 'Mission'], scene: { '-1': 'hq', 0: 'buglab', 1: 'mission', 2: 'inn', 3: 'buglab', 4: 'hq' }, plaque: 'Harry Bailly · Chronos Agent',
+  arrive: { 0: ['Bonus class', 'Lens up!', 'Three filters, one last time this year'], 1: ['Bonus class', 'The Christmas Ad Hunt', 'Six ads… six hidden bugs'], 2: ['Bonus class', 'The Herald Show', 'Present your catch'], 3: ['Bonus class', 'Bug Court', 'Show me the bug number!'], 4: ['Bonus class', 'Mission: Christmas Bug', 'Your vacation mission'] },
+  slides: [
+  { stop: -1, host: ['cheer', 'Agents… Christmas is coming — and so are the <b>logic bugs</b>!'],
+    help: "Hoy es una clase especial de cierre del año. Con tu Decoder Lens vas a cazar logic bugs escondidos en anuncios de Navidad. Ten a mano tu lente y tu cuaderno.",
+    note: () => `Clase extra de 7A · vie 4 dic · 12:05 (se canceló la presentación de Alcaldías). Cierre del año con la Bugdex #1–#8 y el Decoder Lens que construyeron ayer. Todo se proyecta y se hace en el cuaderno: esta clase no necesita impresiones. Pida que saquen sus lentes (si un grupo no lo tiene, usa las tres preguntas escritas en el cuaderno). Lea el objetivo.`,
+    html: () => `<div class="kicker">Bonus class · 7A · Operation Chronos</div><h1>The Christmas Bug Hunt</h1>
+    <div class="lenshero">${lensSVG(30)}<div><p class="lead">Today, agents, you will hunt <b>logic bugs</b> hidden in Christmas ads — with your <b>Decoder Lens</b>.</p>
+    <div class="goals"><span><b>Bugdex</b> #1–#8</span><span><b>R · A · S</b> which filter catches it?</span><span><b>+</b> will · might · If I were…, I would…</span></div></div></div>` },
+  { stop: 0, dense: true, host: ['magnifier', 'Lens up! <b>Three questions.</b>'],
+    help: "Repasa las tres preguntas del lente. Cuando el profe diga un filtro, levanta tu lente y di la pregunta en inglés.",
+    note: 'Lens up (3 min). Diga «R!», «A!» o «S!» en desorden: los agentes levantan el lente y dicen la pregunta en coro. Luego pregunte dos o tres bugs al azar («Bug #7 — which filter?»). Respuestas: R = #2, #5, #7 · A = #1, #8 · S = #3, #4, #6.',
+    html: () => `<div class="kicker">Lens up · R · A · S</div><h2>Every Christmas ad must pass three filters.</h2>
+    <div class="lensrules">${LENS.map(([k, n, c, q, bugs]) => `<div style="--c:${LENSCOLOR[k]}"><b>${k}</b><div><strong>${n}</strong> <small>${c} filter</small><p>${q}</p><span>It catches: ${bugs}</span></div></div>`).join('')}</div>${timer([['Lens up', 180]])}` },
+  mixSlide(1, 34, 'present'),
+  { stop: 1, dense: true, host: ['spyglass', 'Six ads. <b>Six hidden bugs.</b>'],
+    help: "Tu grupo analiza el anuncio con su mismo número (grupo 1 = anuncio 1). Encuentren la afirmación, el bug y el filtro del lente que lo atrapa, y escriban una versión honesta del anuncio. Cada poder tiene una tarea.",
+    note: () => `The Christmas Ad Hunt (12 min). Cada grupo mixto toma el anuncio con su número (pantalla siguiente). Tareas por poder: <b>Decoder</b> explica las palabras difíciles y encuentra la afirmación · <b>Timekeeper</b> revisa los verbos de la versión honesta (will / might / If I were…, I would…) · <b>Chronicler</b> escribe en su cuaderno · <b>Herald</b> prepara la presentación de 30 s. Si un grupo termina antes, que haga el anuncio del grupo siguiente. No revele nada todavía.`,
+    html: () => `<div class="kicker">The Christmas Ad Hunt · 12 minutes</div><h2>Group 1 = Ad 1 · Group 2 = Ad 2 … Find the bug!</h2>
+    <div class="lensrules">${[['Decoder', 'finds the <b>claim</b>: what does the ad want you to believe?'], ['Chronicler', 'writes: <b>Ad · claim · bug # · filter (R / A / S)</b>'], ['Timekeeper', 'checks the <b>honest version</b>: will · might · If I were…, I would…'], ['Herald', 'prepares a <b>30-second</b> presentation: «Our ad says… but…»']].map(([p, t]) => `<div style="--c:#c9a046"><b>${p[0]}</b><div><strong>${p}</strong><p>${t}</p></div></div>`).join('')}</div>
+    ${nb('Chronicler · <b>Ad</b> · <b>claim</b> · <b>bug #</b> and name · <b>filter</b> (R / A / S) · an <b>honest version</b> of the ad.')}${timer([['Ad Hunt', 720]])}` },
+  { stop: 1, dense: true, host: ['point', 'Read your ad. <b>Where is the bug?</b>'],
+    help: "Busca el anuncio de tu grupo. Lee con cuidado: también la letra pequeña. No toques «Reveal» hasta que el profe lo indique.",
+    note: 'Deje esta pantalla proyectada durante el Ad Hunt. Los botones «Reveal» se usan en el Herald Show (siguiente parada), uno por uno, después de que cada Herald presente. Claves: 1 #5 (R) · 2 #4 (S) · 3 #7 (R) · 4 #8 (A) · 5 #1 (A) · 6 #6 (S).',
+    html: () => `<div class="kicker">The Christmas Ads · 2026</div>
+    <div class="xads">${XADS.map(a => `<div class="xad xc"><div class="xh"><span class="xi">${a.ic}</span><b>Ad ${a.g}</b><em>${a.brand}</em></div><p>«${a.say}»</p>${a.small ? `<small>${a.small}</small>` : ''}
+      <button type="button" class="xr">🔍 Reveal</button><div class="xans"><b>Bug #${a.bug} · ${bugName(a.bug)}</b> <i style="--c:${LENSCOLOR[a.f]}">${a.f}</i><span>Honest: ${a.fix}</span></div></div>`).join('')}</div>` },
+  { stop: 2, dense: true, host: ['present', 'Heralds, the <b>stage</b> is yours!'],
+    help: "Cada Herald presenta en 30 segundos: «Our ad says… but… It is bug number… The … filter catches it. An honest version is…». Los demás escuchan y dicen si están de acuerdo.",
+    note: 'Herald Show (8 min, unos 75 s por grupo). Cada Herald presenta su anuncio en 30 s con el marco. Después, toque «Reveal» en la pantalla anterior (◀) o diga la clave. XP para el poder de cada agente: +5 bug correcto · +5 filtro correcto · +10 versión honesta con will / might o «If I were…, I would…». Pida a otro grupo un «I agree / I disagree because…».',
+    html: () => `<div class="kicker">The Herald Show · 30 seconds each</div><h2>«Our ad says… <u>but</u>…»</h2>
+    <div class="lensrules">${[['1', 'Our ad says that…'], ['2', 'But it is bug number … , …, because…'], ['3', 'The … filter catches it: …?'], ['4', 'An honest version is: «…»']].map(([n, t]) => `<div style="--c:#0e2440"><b>${n}</b><div><p>${t}</p></div></div>`).join('')}</div>
+    <p class="hint center">XP for your power: +5 right bug · +5 right filter · +10 honest version with will / might / If I were…, I would…</p>${timer([['Herald Show', 480]])}` },
+  { stop: 3, dense: true, host: ['scales', 'Show me the <b>bug number</b>!'],
+    help: "El profe lee una frase. Con tu grupo decide qué bug es y muestra el número con los dedos (1 a 8) cuando diga «3, 2, 1… show me!».",
+    note: 'Bug Court (8 min). Lea cada frase en voz alta (o pida a un Herald que la lea). Los grupos deciden en 15 s y muestran el número del bug con los dedos al «3, 2, 1… show me!». Toque «Reveal». +5 XP para los grupos que aciertan. Claves: #3 S · #2 R · #5 R · #7 R · #4 S · #8 A.',
+    html: () => `<div class="kicker">Bug Court · Christmas edition</div>
+    <div class="xcourt">${XCOURT.map(([t, n, f], k) => `<div class="xcl xc"><span class="xn">${k + 1}</span><p>«${t}»</p><button type="button" class="xr">Reveal</button><div class="xans"><b>#${n} · ${bugName(n)}</b> <i style="--c:${LENSCOLOR[f]}">${f}</i></div></div>`).join('')}</div>${timer([['Bug Court', 480]])}` },
+  { stop: 4, dense: true, host: ['wave', 'Merry Christmas, agents! <b>See you in Rome!</b>'],
+    help: "Misión opcional de vacaciones: encuentra un logic bug en un anuncio real de Navidad y escríbelo en tu cuaderno. En enero vale +20 XP para tu poder.",
+    note: 'Mission: Christmas Bug (5 min). Pida que copien la misión en el cuaderno. Es opcional y vale +20 XP en enero (Ciclo 4, Logic Bug Lab). Cierre del año: agradezca el trabajo del periodo y anuncie el viaje a Roma, 44 a. C. Recuerde a los agentes guardar el Decoder Lens: lo usaremos en el Ciclo 4.',
+    html: () => `<div class="kicker">Vacation mission · optional · +20 XP</div><h2>Mission: Christmas Bug 🎄</h2>
+    <div class="lensrules">${[['1', 'Find a <b>real Christmas ad</b>: on TV, in the street, in a store or on a website — with your family.'], ['2', 'Write the <b>brand</b> and what the ad <b>says</b>.'], ['3', 'The <b>claim</b> · the <b>bug #</b> and name · the <b>filter</b> (R / A / S).'], ['4', 'An <b>honest version</b>, with will / might or If I were…, I would….']].map(([n, t]) => `<div style="--c:#a3261d"><b>${n}</b><div><p>${t}</p></div></div>`).join('')}</div>
+    ${nb('<b>Mission: Christmas Bug</b> · ad · what it says · claim · bug # · filter · honest version. Bring it in January: <b>+20 XP</b>!')}
+    <div class="endrow"><button type="button" class="endbtn" data-tomap="1">☰ Back to the cycle map</button></div>` }] };
+
 const LESSONS = {
   map: { stops: [], scene: { '-1': 'hq' }, arrive: {}, plaque: 'Harry Bailly · Chronos Agent', slides: [
     { stop: -1, host: ['map', () => course ? 'Choose your class, agents!' : 'Good morrow, agents! First, choose your course.'],
       help: "Este es el mapa del ciclo. Espera a que tu profe elija el curso y la clase de hoy.", note: 'Mapa del ciclo. Toque primero el curso (queda guardado en este computador) y luego la clase. Avance con «Siguiente ▶» o la flecha →; «☰ Map» o Esc vuelve aquí. S = música · M = sin animaciones · F o «⛶ Full screen» = pantalla completa (también dentro de OPEN). En 7A y 7B el ciclo tiene cuatro clases: la Clase 3 (Time Rift Rounds) va como ronda relámpago al final de la Clase 2.',
       html: () => `<div class="maphead"><div class="kicker">Operation Chronos · Term 29 · Cycle 3</div><h1>Forging the Decoder Lens</h1>
         <div class="courserow"><span class="kicker">Course</span><div class="courses small">${COURSES.map(c => `<button type="button" data-course="${c}" aria-pressed="${c === course}">${c}</button>`).join('')}</div></div></div>
-        <div class="lessons five">${[['c1', 'Class 1', 'Interview with a Time Historian'], ['c2', 'Class 2', 'Decoder Workshop'], ['c3', 'Class 3', 'Time Rift Rounds'], ['c4', 'Evidence 1', 'Mission Log 1'], ['c5', 'Artifact 1', 'The Decoder Lens']].map(([k, n, t]) => {
+        <div class="lessons five">${[['c1', 'Class 1', 'Interview with a Time Historian'], ['c2', 'Class 2', 'Decoder Workshop'], (course === '7A' ? ['c3', 'Bonus', 'Christmas Bug Hunt'] : ['c3', 'Class 3', 'Time Rift Rounds']), ['c4', 'Evidence 1', 'Mission Log 1'], ['c5', 'Artifact 1', 'The Decoder Lens']].map(([k, n, t]) => {
           const ready = !!LESSONS[k], w = course ? WHEN[k][course] : '';
           return `<button type="button" class="lesson${ready ? '' : ' soon'}" data-lesson="${k}" ${ready && course && w[0] !== '!' ? '' : 'disabled'} style="background-image:url('${IMG.card[k]}')">${!course && ready ? '<span class="lock">choose a course</span>' : ''}<span class="num">${n}</span><span class="ttl">${t}</span><span class="when">${course ? (w[0] === '!' ? course + ': ' + w.slice(1) : course + ' · ' + w) : ''}</span></button>`; }).join('')}</div>
         <p class="credits">Music: «Pippin the Hunchback», Kevin MacLeod (incompetech.com), CC BY 3.0 · Illustrations: Operation Chronos</p>` },
@@ -1395,6 +1471,7 @@ const LESSONS = {
       <div class="info">Next class: <b>Artifact 1 · The Decoder Lens</b>${course ? ' · ' + WHEN.c5[course] : ''}.</div>
       <button type="button" class="endbtn" data-tomap="1">☰ Back to the cycle map</button>` },
   ] },
+  c3_7A: XMAS7A,
   c5: { stops: ['Debrief', 'Rules', 'Craft', 'Test', 'Passport'], scene: { '-1': 'buglab', 0: 'hq', 1: 'buglab', 2: 'mission', 3: 'inn', 4: 'museum' }, plaque: 'Harry Bailly · Chronos Agent',
     arrive: { 0: ['Artifact 1', 'Mission Log Debrief', 'How did it go, agents?'], 1: ['Artifact 1', 'The Lens Rules', 'Three questions, three filters'], 2: ['Artifact 1', 'The Lens Workshop', 'Build it with your group'], 3: ['Artifact 1', 'The Lens Test', 'Look through the filters'], 4: ['Artifact 1', 'The Chronos Passport', 'The timeline at 33 %'] },
     slides: [
@@ -1613,6 +1690,7 @@ function mountWidgets() {
     $('ltNext').onclick = () => { k = Math.min(LENSTEST.length - 1, k + 1); show(); }; $('ltPrev').onclick = () => { k = Math.max(0, k - 1); show(); }; show(); }
   if ($('meter3')) { let p = 0; const go = () => { if (!$('meter3')) return; p = Math.min(33, p + 1); $('mfill3').style.width = p + '%'; $('mpct3').textContent = p + ' %'; if (p < 33) setTimeout(go, 45); else chime(); }; setTimeout(go, 900); }
   document.querySelectorAll('#fit [data-tomap]').forEach(b => b.onclick = () => openLesson('map'));
+  document.querySelectorAll('#fit .xr').forEach(b => b.onclick = () => { const c = b.closest('.xc'); if (c) c.classList.add('open'); b.disabled = true; chime(); fitStage(); });
   document.querySelectorAll('#fit [data-course]').forEach(b => b.onclick = () => { setCourse(b.dataset.course); startMusic(); render(); });
   // ---- 7D variant · Mystery Box clues (copied from Cycle 2)
   if ($('clues')) { const li = [...$('clues').children]; let k = 0;
